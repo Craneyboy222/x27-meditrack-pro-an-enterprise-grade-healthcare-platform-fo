@@ -1,0 +1,58 @@
+loadBalancerConfig:
+  apiVersion: v1
+  kind: LoadBalancer
+  metadata:
+    name: api-load-balancer
+  spec:
+    selector:
+      app: my-api
+    ports:
+      - protocol: TCP
+        port: 80
+        targetPort: 8080
+    type: LoadBalancer
+autoScalingConfig:
+  apiVersion: autoscaling/v2beta2
+  kind: HorizontalPodAutoscaler
+  metadata:
+    name: api-hpa
+  spec:
+    scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: api-deployment
+    minReplicas: 3
+    maxReplicas: 10
+    metrics:
+      - type: Resource
+        resource:
+          name: cpu
+          target:
+            type: Utilization
+            averageUtilization: 70
+cdnConfig:
+  apiVersion: networking.gke.io/v1
+  kind: CDN
+  metadata:
+    name: static-assets-cdn
+  spec:
+    cachePolicy:
+      cacheResponseCodes: [200, 301, 404]
+      defaultTtl: 3600
+      maxTtl: 86400
+    origins:
+      - origin: https://storage.googleapis.com/static-assets
+performanceMonitoring:
+  apiVersion: monitoring.coreos.com/v1
+  kind: Prometheus
+  metadata:
+    name: api-prometheus
+  spec:
+    serviceMonitorSelector:
+      matchLabels:
+        team: api
+    resources:
+      limits:
+        memory: 400Mi
+      requests:
+        memory: 400Mi

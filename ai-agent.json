@@ -1,0 +1,8 @@
+{
+  "description": "AI agent configuration for MediTrack Pro",
+  "capabilities": [
+    "naturalLanguageProcessing",
+    "predictiveAnalytics",
+    "automatedScheduling"
+  ]
+}

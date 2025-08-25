@@ -1,0 +1,32 @@
+/* Global styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom global styles */
+body {
+  @apply bg-gray-50 text-gray-800;
+  font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-semibold;
+}
+
+a {
+  @apply text-blue-600 hover:underline;
+}
+
+button {
+  @apply bg-blue-500 text-white py-2 px-4 rounded;
+  &:hover {
+    @apply bg-blue-600;
+  }
+}
+
+input, textarea {
+  @apply border border-gray-300 rounded py-2 px-4;
+  &:focus {
+    @apply outline-none ring-2 ring-blue-400;
+  }
+}

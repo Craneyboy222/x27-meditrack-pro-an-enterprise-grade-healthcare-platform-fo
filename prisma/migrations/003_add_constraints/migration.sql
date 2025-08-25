@@ -1,0 +1,2 @@
+ALTER TABLE Users ADD CONSTRAINT email_format CHECK (email ~* '^[_A-Za-z0-9-+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$');
+ALTER TABLE Billing ADD CONSTRAINT positive_amount CHECK (amount >= 0);

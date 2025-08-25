@@ -1,0 +1,11 @@
+{
+  "security": {
+    "encryption": "AES-256",
+    "tokenExpiration": "1h",
+    "passwordHashRounds": 12
+  },
+  "compliance": {
+    "auditLogs": true,
+    "dataRetentionPeriod": "5 years"
+  }
+}

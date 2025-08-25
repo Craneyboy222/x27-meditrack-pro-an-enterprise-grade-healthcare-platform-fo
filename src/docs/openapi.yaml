@@ -1,0 +1,43 @@
+openapi: 3.0.0
+info:
+  title: MediTrack Pro API
+  version: 1.0.0
+  description: API documentation for MediTrack Pro, an enterprise healthcare platform.
+servers:
+  - url: https://api.meditrackpro.com/v1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []
+paths:
+  /users:
+    get:
+      summary: Retrieve a list of users
+      responses:
+        '200':
+          description: A JSON array of user objects
+  /appointments:
+    post:
+      summary: Create a new appointment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                patientId:
+                  type: string
+                date:
+                  type: string
+                  format: date-time
+              required:
+                - patientId
+                - date
+      responses:
+        '201':
+          description: Appointment created successfully
